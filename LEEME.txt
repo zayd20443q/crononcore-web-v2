@@ -1,0 +1,1 @@
+Sube todos los archivos de esta carpeta a la raiz del hosting HTTPS. Abre la web, pulsa Preparar uso sin conexion y luego Instalar CronoTools. Las bibliotecas de documentos se descargan del CDN en el primer uso. Prueba desconectando internet. No se han probado conversiones ni instalacion en navegador. No incluye nuevas herramientas propuestas.
