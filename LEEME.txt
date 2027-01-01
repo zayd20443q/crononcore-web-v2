@@ -7,7 +7,7 @@ INSTALACIÓN EN CLOUDFLARE
 2. Descomprime este ZIP y sube su contenido completo a la raíz del hosting, incluida la carpeta assets. La única portada es index.html; los demás HTML son páginas internas.
 3. Conserva las URL públicas sin extensión (/cronoport, /cronogeo, /calculadora, /generador-qr, /documentos, /guia-cronotools y /actualizaciones). En un hosting diferente, configura las reescrituras correspondientes antes de enviar el sitemap.
 4. Comprueba en HTTPS la portada, las páginas internas, favicon, manifest, robots.txt y sitemap.xml.
-5. Si instalaste CronoTools anteriormente, abre la web con conexión y permite que se actualice el service worker a 028-r1. Recarga si es necesario.
+5. Si instalaste CronoTools anteriormente, abre la web con conexión y permite que se actualice el service worker a 028-r2. Recarga si es necesario.
 6. Prueba en el móvil y en escritorio. No sustituyas la copia de seguridad antes de revisar las descargas, las conversiones de PDF y los demás formatos.
 7. Actualiza el sitemap en Search Console y mide PageSpeed después de publicar. No se garantiza una posición en Google.
 
@@ -44,3 +44,5 @@ PENDIENTES REALES ANTES DE LA PUBLICACIÓN
 - No se ha desplegado ni contactado a terceros.
 
 La calculadora y el QR descargables no necesitan bibliotecas externas. Los documentos que requieren librerías de CDN necesitan una conexión inicial o que esas librerías estén en la caché; esa caché puede ser eliminada por el navegador.
+
+REVISIÓN 028-R2: Se ha añadido el crédito «Hecho por Zyad» al pie de las ocho páginas públicas.
