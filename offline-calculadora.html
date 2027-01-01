@@ -1,0 +1,84 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Calculadora offline | CronoTools</title><style>body{margin:0;background:#11171c;color:#e9edf0;font:16px/1.65 system-ui,sans-serif;padding:20px}main{max-width:560px;margin:auto}*{box-sizing:border-box}h1{font-size:32px;line-height:1.2}p{color:#b3bfc6}:focus-visible{outline:2px solid #84d6ee;outline-offset:3px}.toolgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0;align-items:start}
+.utility{border:1px solid #40505e;border-radius:10px;padding:20px;background:#151f27;color:#eef5fa;display:flex;flex-direction:column;gap:12px;min-width:0}
+.utility[hidden]{display:none!important}
+.utility input,.utility select,.utility textarea,.utility button,.utility a.offline{font:inherit;padding:10px;border:1px solid #526778;border-radius:6px;background:#202e3a;color:#fff;max-width:100%;min-width:0}
+.utility button,.utility a.offline{cursor:pointer;min-height:44px}
+.utility button:not(:disabled):hover,.utility a.offline:hover{background:#30495a}
+.utility a.offline{text-align:center;text-decoration:none}
+.utility button:disabled{opacity:.5;cursor:not-allowed}
+.utility label{font-size:.9rem}
+.utility textarea{resize:vertical}
+.utility input::placeholder,.utility textarea::placeholder{color:#a1b0b8}
+.utility canvas{max-width:100%;height:auto;align-self:center;image-rendering:pixelated}
+.utility canvas[hidden],.utility output:empty{display:none}
+.utility output{overflow-wrap:anywhere;min-height:1.5em;color:#a6e2f2;font-weight:650}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.keys button[data-key="="]{background:#9cdcef;color:#10242e;font-weight:750}
+.utility h3,.utility p{margin:0}
+.utility p{color:#b9c9d4}
+.utility:fullscreen{overflow:auto;max-height:100vh;padding:clamp(18px,4vw,52px)}
+.utility:fullscreen .keys{max-width:700px}
+.tool-heading{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.tool-heading h3{font-size:21px;line-height:1.25}
+.tool-actions{display:flex;flex-shrink:0;gap:6px}
+.utility .tool-actions button{width:44px;height:44px;display:grid;place-items:center;line-height:1;padding:0;font-size:21px;background:transparent;color:#bad7df}
+.utility .tool-actions button[aria-pressed=true]{color:#e3ba82;border-color:#e3ba82}
+.tool-toolbar{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:12px 16px;gap:10px;background:#172329}
+.tool-controls,.tool-filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tool-filter{justify-content:flex-end}
+.tool-toolbar #toolSearch{width:min(230px,100%);margin:0}
+.tool-toolbar button{font-size:13px}
+.tool-toolbar #offlineStatus{grid-column:1/-1;font-size:13px;overflow-wrap:anywhere}
+.tool-toolbar #offlineStatus:empty{display:none}
+.docs-card{grid-column:1/-1}
+.doc-options{display:flex;flex-wrap:wrap;gap:8px}
+.doc-options span{color:#d4e4e9;border:1px solid #35434c;border-radius:4px;padding:5px 10px;font-size:13px}
+.docs-card summary{cursor:pointer;color:#84d6ee;padding:10px 0}
+.docs-card iframe{width:100%;height:900px;border:1px solid #35434c;border-radius:8px;background:#11171c}
+.docs-card:fullscreen iframe{height:80vh}
+#emptyTools{color:#b3bfc6}
+@media(max-width:850px){.tool-toolbar{grid-template-columns:1fr}.tool-filter{justify-content:flex-start}}
+@media(max-width:600px){.toolgrid{grid-template-columns:1fr}.utility{padding:14px}.tool-toolbar{padding:12px}.tool-heading h3{font-size:19px}.docs-card iframe{height:750px}}
+</style><main><h1>Calculadora · CronoTools</h1><p>Copia autónoma sin conexión · WEB-028</p><article class="utility" id="tool-calculadora"><p>Operaciones básicas y decimales.</p><input data-expr maxlength="512" inputmode="decimal" aria-label="Operación" placeholder="12 × 3 + 5"><div class="keys"><button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="÷">÷</button><button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="×">×</button><button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="−">−</button><button data-key="0">0</button><button data-key=".">.</button><button data-key="(">(</button><button data-key=")">)</button><button data-key="C">C</button><button data-key="⌫">⌫</button><button data-key="+">+</button><button data-key="=">=</button></div><output aria-live="polite"></output></article></main><script>/* Arithmetic only. No eval or Function. Shared by the site and offline copy. */
+(function(global){
+  function evaluate(source){
+    const text=String(source).replaceAll('×','*').replaceAll('÷','/').replaceAll('−','-').replaceAll(',','.');
+    if(text.length>512) throw Error('Operación demasiado larga');
+    const tokens=[]; let i=0;
+    while(i<text.length){
+      if(/\s/.test(text[i])){i++;continue}
+      const n=text.slice(i).match(/^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/);
+      if(n){tokens.push(Number(n[0]));i+=n[0].length;continue}
+      if('+-*/()'.includes(text[i])){tokens.push(text[i++]);continue}
+      throw Error('Carácter no válido');
+    }
+    let p=0;
+    function atom(){
+      const t=tokens[p++];
+      if(typeof t==='number') return t;
+      if(t==='+'||t==='-') return (t==='-'?-1:1)*atom();
+      if(t==='('){const v=expr();if(tokens[p++]!==')')throw Error('Falta cerrar paréntesis');return v}
+      throw Error('Número esperado');
+    }
+    function term(){let v=atom();while(tokens[p]==='*'||tokens[p]==='/'){const op=tokens[p++],r=atom();if(op==='/'&&r===0)throw Error('No se puede dividir entre cero');v=op==='*'?v*r:v/r}return v}
+    function expr(){let v=term();while(tokens[p]==='+'||tokens[p]==='-'){const op=tokens[p++],r=term();v=op==='+'?v+r:v-r}return v}
+    const result=expr();
+    if(p!==tokens.length||!Number.isFinite(result))throw Error('Operación no válida');
+    return Number(result.toPrecision(14));
+  }
+  global.CronoCalculate=evaluate;
+  if(typeof document==='undefined')return;
+  const root=document.getElementById('tool-calculadora');
+  if(!root)return;
+  const input=root.querySelector('[data-expr]'),out=root.querySelector('output');
+  function calc(){try{const result=evaluate(input.value);input.value=String(result);out.textContent=String(result)}catch(e){out.textContent=e.message||'Operación no válida'}}
+  root.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.key;
+    if(k==='=')calc();
+    else if(k==='C'){input.value='';out.textContent=''}
+    else if(k==='⌫')input.value=input.value.slice(0,-1);
+    else if(input.value.length<512)input.value+=k;
+  });
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();calc()}});
+})(globalThis);
+</script></html>
