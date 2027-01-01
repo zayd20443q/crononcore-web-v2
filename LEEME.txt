@@ -1,1 +1,10 @@
-Sube todos los archivos de esta carpeta a la raiz del hosting HTTPS. Abre la web, pulsa Preparar uso sin conexion y luego Instalar CronoTools. Las bibliotecas de documentos se descargan del CDN en el primer uso. Prueba desconectando internet. No se han probado conversiones ni instalacion en navegador. No incluye nuevas herramientas propuestas.
+CRONONCORE WEB 025 — SEO
+1. Guarda una copia de la versión anterior.
+2. Sube el contenido de este ZIP a la raíz del hosting HTTPS, conservando las carpetas assets, proyectos y herramientas. La portada única es index.html. Los otros HTML son páginas internas enlazadas; no son portadas alternativas.
+3. Comprueba crononcore.es, /robots.txt, /sitemap.xml, /favicon.png y las páginas internas.
+4. En Google Search Console verifica la propiedad de dominio mediante el TXT que Google te facilite. Envía https://crononcore.es/sitemap.xml y solicita indexación de la portada.
+5. Comprueba PageSpeed Insights en móvil y escritorio. Comprueba herramientas de documentos y modo sin conexión con conexión a internet inicial para las bibliotecas externas.
+6. Si ya tenías CronoTools instalada, recarga en línea para actualizar su caché a 025.
+No se ha publicado ni se ha configurado Search Console automáticamente. El sitemap no garantiza indexación.
+
+VERIFICACIÓN LOCAL: metadatos y enlaces de las seis páginas; sitemap XML; sintaxis JS de todas las páginas y service worker; dimensiones de imágenes; pruebas aisladas de cálculo (6 casos) y generación QR (5 casos). No se pudo arrancar un navegador local: falta el binario Chromium. Quedan pendientes verificación visual y flujo real de instalación PWA, descarga, funcionamiento offline y conversiones PDF. No se han medido los Core Web Vitals.
