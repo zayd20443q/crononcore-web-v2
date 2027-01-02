@@ -7,11 +7,16 @@ const LIBS={
   html2pdf:'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'
 };
 const loaded=new Map();
+let externalLibrariesAllowed=false;
 async function ensureLib(name){
   if(window[name])return;
+  if(!externalLibrariesAllowed){
+    if(!confirm('Esta operación necesita bibliotecas de cdnjs (Cloudflare). Los archivos se procesan en tu navegador. ¿Permitir la carga de bibliotecas para esta sesión?'))throw new Error('Carga de bibliotecas cancelada.');
+    externalLibrariesAllowed=true;
+  }
   if(!loaded.has(name))loaded.set(name,new Promise((resolve,reject)=>{
     const script=document.createElement('script');
-    script.src=LIBS[name];script.crossOrigin='anonymous';script.async=true;
+    script.src=LIBS[name];script.crossOrigin='anonymous';script.referrerPolicy='no-referrer';script.async=true;
     const finish=(ok)=>{
       clearTimeout(timer);
       if(ok&&window[name]){

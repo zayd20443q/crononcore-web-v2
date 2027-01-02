@@ -1,48 +1,31 @@
-CRONONCORE WEB-028
-Fecha: 1 de enero de 2027
-Base: WEB-027 (ZIP proporcionado)
+CRONONCORE WEB-029 — 2 de enero de 2027
+Base: WEB-028-R2, copia de los archivos anteriores. No se ha publicado.
 
-INSTALACIÓN EN CLOUDFLARE
-1. Guarda una copia de la versión publicada.
-2. Descomprime este ZIP y sube su contenido completo a la raíz del hosting, incluida la carpeta assets. La única portada es index.html; los demás HTML son páginas internas.
-3. Conserva las URL públicas sin extensión (/cronoport, /cronogeo, /calculadora, /generador-qr, /documentos, /guia-cronotools y /actualizaciones). En un hosting diferente, configura las reescrituras correspondientes antes de enviar el sitemap.
-4. Comprueba en HTTPS la portada, las páginas internas, favicon, manifest, robots.txt y sitemap.xml.
-5. Si instalaste CronoTools anteriormente, abre la web con conexión y permite que se actualice el service worker a 028-r2. Recarga si es necesario.
-6. Prueba en el móvil y en escritorio. No sustituyas la copia de seguridad antes de revisar las descargas, las conversiones de PDF y los demás formatos.
-7. Actualiza el sitemap en Search Console y mide PageSpeed después de publicar. No se garantiza una posición en Google.
+INSTALACIÓN
+Descomprime el ZIP y sube todos los archivos a la raíz del hosting. index.html es la única portada; los demás HTML son páginas internas. Conserva assets, sw.js, sitemap.xml, robots.txt, _redirects y _headers. Si usas un Worker en lugar de Cloudflare Pages, configura las cabeceras equivalentes en el Worker; _headers no funciona automáticamente en todos los entornos. Verifica rutas sin extensión y HTTPS. Guarda una copia de la versión anterior.
 
-NOVEDADES
-- Buscador global por palabras: herramientas, proyectos, guía, historial, con enlaces directos a los modos de documentos.
-- Historial de versiones WEB-027 y WEB-028.
-- Eliminado el bloque Actualizaciones y estado de la portada a petición del usuario. La preparación sin conexión sigue disponible en CronoTools.
-- Portada reorganizada con CSS externo, sin estilos históricos superpuestos. Mantiene el laboratorio, monitores interactivos y aspecto oscuro.
-- Calculadora con analizador aritmético sin ejecución de código dinámico: precedencia, signos, paréntesis, coma decimal, división entre cero y errores de entrada.
-- QR y calculadora con scripts compartidos y copias HTML autónomas descargables.
-- Carga de bibliotecas de documentos solo cuando una operación las necesita. No se cargan al entrar en la página.
-- Tratamiento de nombres de archivo como texto; limitación de intervalos de páginas; filtrado del marcado generado desde DOCX; manejo de errores de carga y ZIP.
-- Caché versionada, reintento de recursos que faltan, estado de preparación parcial y compatibilidad offline con rutas limpias y .html.
-- SEO interno: metadatos conservados, nueva página en el sitemap, sin modificar los estados de CronoPort o CronoGeo.
+CAMBIOS
+- Página CronoPort con Alpha gratuita prevista, fecha sin confirmar, demostración técnica y hoja de ruta.
+- Aviso de lanzamiento SIN recogida de correo: no existe aún backend ni formulario activo.
+- Páginas informativas de privacidad, cookies, información legal y créditos, accesibles desde los pies de página.
+- Preparación offline voluntaria y aviso antes de usar CDN. Limpieza de favoritos y caché.
+- Cabeceras básicas para Cloudflare Pages; permisos de cámara, micrófono, geolocalización y pagos desactivados.
+- Buscador y sitemap actualizados; se conservan calculadora, QR, conversor, favoritos, diseño y diario.
+- Caché versionada WEB-029. Dependencias de documentos de WEB-028 conservadas.
 
-VERIFICACIONES REALIZADAS EN WEB-028 (LOCAL Y AISLADA)
-- 202 comprobaciones estáticas: enlaces, anclas, IDs, metadatos, sitemap, manifest, recursos de caché y sintaxis JS.
-- 24 pruebas del analizador aritmético.
-- 22 pruebas aisladas de QR (lienzo simulado), intervalos de páginas y CSV/JSON.
-- 9 pruebas simuladas del service worker: preparación parcial/reintento, caché y rutas offline.
-- 9 pruebas simuladas de búsqueda, favoritos y estado del navegador.
-- Servicio HTTP local: los 28 archivos antes de empaquetar el informe final respondieron correctamente y coincidieron byte por byte.
-No se ejecutó Chromium: el lanzador estaba disponible pero faltaba el navegador binario. Por ello no se afirma haber medido rendimiento real ni realizado una auditoría visual, de accesibilidad completa o de compatibilidad real.
+PENDIENTES ANTES DE CONSIDERAR LA WEB LEGALMENTE COMPLETA
+1. Consultar con el representante legal del titular e identificar al responsable y un contacto adecuado. No publicar datos privados innecesarios. Revisar si LSSI art. 10 aplica y completar la información obligatoria.
+2. Verificar en Cloudflare los servicios activos, cookies, analítica, logs, plazos de conservación, destinatarios, transferencias y contrato de tratamiento. Ajustar la política a hechos reales. No activar rastreadores opcionales sin consentimiento válido.
+3. No habilitar suscripciones hasta contar con responsable, información RGPD completa, servicio de correo autorizado, almacenamiento protegido, consentimiento verificable y mecanismo de baja. No se ha supuesto un proveedor ni se han inventado datos.
+4. Revisar licencias y permisos antes de publicar mods o contenidos de terceros. Conservar avisos de bibliotecas y revisar versiones/seguridad. Esta entrega no es una auditoría de seguridad de dependencias ni certificación de cumplimiento.
+5. Tras desplegar, comprobar cookies y solicitudes reales, HTTPS, cabeceras, rutas, herramientas con archivos de prueba, instalación PWA, rendimiento móvil y Search Console.
 
-REVISIÓN 028-R1
-Se ha eliminado el bloque de la portada, sin modificar las herramientas ni su diseño. Se han adaptado los enlaces, el código de caché y los mensajes de la guía.
+Referencias: https://www.aepd.es/guias/guia-cookies.pdf ; https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758 ; https://eur-lex.europa.eu/eli/reg/2016/679/oj
 
-PENDIENTES REALES ANTES DE LA PUBLICACIÓN
-- Revisar visualmente móvil, tableta y escritorio, incluida la pantalla completa de herramientas.
-- Probar descargas HTML y PNG, escaneo de QR, instalación de PWA y desconexión real.
-- Verificar los cinco modos de documentos con archivos reales y conexión, incluyendo PDF y DOCX. El código de las bibliotecas externas se mantiene con las versiones existentes (no se pudo actualizar o auditar su seguridad en esta ejecución).
-- Evaluar rendimiento y SEO externo tras publicar.
-- Añadir capturas auténticas y registros del proyecto cuando estén disponibles; no se han inventado evidencias.
-- No se ha desplegado ni contactado a terceros.
+VERIFICACIONES LOCALES WEB-029
+- Sintaxis JavaScript comprobada con node --check.
+- 204 referencias locales comprobadas; sin IDs duplicados en las 12 páginas públicas.
+- Rutas de la caché y del sitemap comprobadas.
+- La prueba de navegador no pudo ejecutarse porque falta el binario de Chromium. Las pruebas de interacción, diseño móvil y funcionamiento offline real quedan pendientes. No se han probado conversiones de documentos ni el alojamiento desplegado.
 
-La calculadora y el QR descargables no necesitan bibliotecas externas. Los documentos que requieren librerías de CDN necesitan una conexión inicial o que esas librerías estén en la caché; esa caché puede ser eliminada por el navegador.
-
-REVISIÓN 028-R2: Se ha añadido el crédito «Hecho por Zyad» al pie de las ocho páginas públicas.
+WEB-032: formulario Brevo integrado, desactivado por defecto. Antes de abrirlo, completar con el responsable adulto la politica de privacidad y aviso legal (identidad, contacto, conservacion, derechos, condiciones Brevo), verificar remitente y consentimiento. Cambiar CRONOPORT_SIGNUPS_ENABLED a true en assets/launch-notify.js solo entonces. Probar formulario real y correo de confirmacion, incluido spam. No se han realizado pruebas de navegador ni envios desde esta version.

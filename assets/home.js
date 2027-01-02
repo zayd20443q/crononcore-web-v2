@@ -44,7 +44,10 @@
     ['CronoPort','Proyecto · compatibilidad de mods','cronoport.html','minecraft forge fabric diario avances'],
     ['CronoGeo','Proyecto · juego de estrategia','cronogeo.html','países economía geopolítica'],
     ['Guía de CronoTools','Ayuda · uso sin conexión','guia-cronotools.html','offline descargar pwa instalar tutorial'],
-    ['Actualizaciones','Historial de versiones WEB','actualizaciones.html','novedades cambios versión']
+    ['Actualizaciones','Historial de versiones WEB','actualizaciones.html','novedades cambios versión'],
+    ['Privacidad','Información de datos personales','privacidad.html','cookies datos privacidad'],
+    ['Cookies y datos locales','Gestionar almacenamiento','cookies.html','cookies caché favoritos eliminar'],
+    ['Información legal','Condiciones y créditos','aviso-legal.html','aviso legal derechos licencias']
   ];
   const input=$('siteSearch'), results=$('siteResults');
   let matches=[];
@@ -107,6 +110,7 @@
   let installPrompt;
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
   $('installTools').onclick=async()=>{
+    if('serviceWorker' in navigator&&isSecureContext)startRegistration();
     if(installPrompt){try{await installPrompt.prompt()}catch{status.textContent='No se pudo abrir la instalación.'}installPrompt=null}
     else status.textContent='Usa el menú del navegador: Instalar aplicación o Añadir a pantalla de inicio, si está disponible.';
   };
@@ -119,11 +123,18 @@
       active.postMessage({type},[channel.port2]);
     });
   }
-  if('serviceWorker' in navigator&&isSecureContext){
+  function startRegistration(){
+    if(registration||!('serviceWorker' in navigator)||!isSecureContext)return registration;
     registration=navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{active=r.active;return r}).catch(()=>{status.textContent='No se pudo activar la caché. Comprueba HTTPS o la configuración del navegador.';return null});
+    return registration;
+  }
+  if('serviceWorker' in navigator&&isSecureContext){
     navigator.serviceWorker.addEventListener('controllerchange',async()=>{try{active=(await navigator.serviceWorker.ready).active}catch{}});
+    if(navigator.serviceWorker.controller)startRegistration();
   }
   $('offlineTools').onclick=async()=>{
+    if(!confirm('Preparar el modo sin conexión guarda recursos en este navegador y descarga bibliotecas de cdnjs (Cloudflare). ¿Continuar?'))return;
+    startRegistration();
     if(!registration){status.textContent='Abre la web con HTTPS para preparar la caché. Las copias HTML autónomas no lo necesitan.';return}
     const button=$('offlineTools');button.disabled=true;status.textContent='Preparando recursos…';
     try{
